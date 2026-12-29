@@ -1,0 +1,1 @@
+{ "name": "Pantry", "short_name": "Pantry", "start_url": "/", "display": "standalone", "background_color": "#eef2f1", "theme_color": "#12464a", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

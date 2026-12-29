@@ -1,0 +1,22 @@
+// The Claude connector: a second, separate Worker on the same pantry database.
+// Its own hostname and Access application, so a sign-in for it opens nothing else.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pantry-claude",
+  "main": "src/claude.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pantry-claude.example.com", "custom_domain": true }],
+  // Claude calls from America and the database is in Western Europe: run next to the database, not next to the caller.
+  "placement": { "region": "aws:eu-central-1" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pantry", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "ACCESS_TEAM": "your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "your-connector-access-application-aud",
+    "TIME_ZONE": "Europe/Rome"
+  },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12464a">
+<title>Pantry</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="scan" data-mode="use">
+<main>
+  <section id="scan" aria-label="Scan">
+    <div id="cooking" hidden></div>
+    <div class="mode" role="group" aria-label="What a scan does">
+      <button type="button" data-mode="use">Used up</button>
+      <button type="button" data-mode="add">Add</button>
+    </div>
+    <div id="places" class="seg" role="group" aria-label="Where it goes">
+      <button type="button" data-place="">Usual place</button>
+      <button type="button" data-place="fridge">Fridge</button>
+      <button type="button" data-place="freezer">Freezer</button>
+      <button type="button" data-place="pantry">Pantry</button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+    <p id="notice" role="status" hidden></p>
+    <form id="codeform">
+      <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode" aria-label="Barcode">
+      <button type="submit">Enter</button>
+      <button type="button" id="camera">Use camera</button>
+    </form>
+    <h2>Without a barcode</h2>
+    <div id="loose"></div>
+    <h2>Latest changes</h2>
+    <ul id="events" class="rows"></ul>
+  </section>
+  <section id="stock" aria-label="Inventory">
+    <header><h1>Inventory</h1><input id="search" type="search" placeholder="Search" aria-label="Search inventory"><button type="button" id="movebtn">Move…</button></header>
+    <p id="stocknotice" role="status" hidden></p>
+    <div id="movebar" role="status" hidden></div>
+    <div id="stocklist"></div>
+  </section>
+  <section id="shop" aria-label="Shopping list">
+    <header><h1>Shopping list</h1></header>
+    <form id="shopform"><input id="shoptext" autocomplete="off" maxlength="120" placeholder="Add something" aria-label="Add to shopping list"><button type="submit">Add</button></form>
+    <ul id="shoplist" class="rows"></ul>
+  </section>
+  <section id="tools" aria-label="Tools">
+    <header><h1>Tools</h1><input id="recipesearch" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden></header>
+    <p id="toolnotice" role="status" hidden></p>
+    <div id="toollist"></div>
+  </section>
+</main>
+<nav aria-label="Pages">
+  <button type="button" data-view="scan">Scan</button>
+  <button type="button" data-view="stock">Inventory</button>
+  <button type="button" data-view="shop">Shopping<span id="shopcount"></span></button>
+  <button type="button" data-view="tools">Tools</button>
+</nav>
+<div id="offline" role="status" hidden>No connection. Changes can't be saved right now.</div>
+<dialog id="cam"><div class="view"><video id="video" playsinline muted></video><div class="aim"></div></div><p id="camtext" aria-live="polite"></p><div id="camread" hidden></div><button type="button" id="camdone">Done</button></dialog>
+<dialog id="detail" tabindex="-1"></dialog>
+<script src="icons.js"></script>
+<script src="merge.js"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>

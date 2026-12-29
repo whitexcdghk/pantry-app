@@ -1,0 +1,25 @@
+// Pantry inventory. Behind its own Cloudflare Access application ("Pantry"); the Worker checks
+// that login itself too. Allowed addresses are in the ALLOWED_EMAILS secret.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pantry",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pantry.example.com", "custom_domain": true }],
+  "assets": { "directory": "public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pantry", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Reads expiry dates from photos.
+  "ai": { "binding": "AI" },
+  "vars": {
+    "EXPIRY_MODELS": "@cf/qwen/qwen3.8-27b,@cf/google/gemma-4-26b-a4b-it",
+    "ACCESS_TEAM": "your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "your-access-application-aud",
+    "OFF_BASE": "https://world.openfoodfacts.org",
+    "TIME_ZONE": "Europe/Rome"
+  },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
